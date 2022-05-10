@@ -1,7 +1,7 @@
 Summary: Spell checker
 Name: aspell
 Version: 0.60.6.1
-Release: 21%{?dist}
+Release: 22%{?dist}
 Epoch: 12
 # LGPLv2+ .. common/gettext.h
 # LGPLv2  .. modules/speller/default/phonet.hpp,
@@ -28,6 +28,8 @@ Patch6: aspell-0.60.6.1-aarch64.patch
 Patch7: aspell-0.60.6.1-gcc7-fixes.patch
 # resolves: #1562364
 Patch8: aspell-0.60.6.1-fix-back-on-empty-vector.patch
+# resolves: #1988497
+Patch9: aspell-0.60.6.1-CVE-2019-25051.patch
 
 BuildRequires: gcc-c++
 BuildRequires: chrpath, gettext, ncurses-devel, pkgconfig, perl-interpreter
@@ -67,6 +69,7 @@ and header files needed for Aspell development.
 %patch6 -p1 -b .aarch64
 %patch7 -p1 -b .gcc7-fixes
 %patch8 -p1 -b .back-empty-vector
+%patch9 -p1 -b .CVE-2019-25051
 iconv -f iso-8859-2 -t utf-8 < manual/aspell.info > manual/aspell.info.aux
 mv manual/aspell.info.aux manual/aspell.info
 
@@ -159,6 +162,10 @@ fi
 %{_mandir}/man1/pspell-config.1*
 
 %changelog
+* Mon Oct 11 2021 Nikola Forró <nforro@redhat.com> - 12:0.60.6.1-22
+- resolves: #1988497
+  fix CVE-2019-25051
+
 * Wed Apr 04 2018 Nikola Forró <nforro@redhat.com> - 12:0.60.6.1-21
 - resolves: #1562364
   do not call back() on an empty vector
